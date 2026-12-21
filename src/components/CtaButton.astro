@@ -1,0 +1,22 @@
+---
+/**
+ * "Get OnWise" button. OnWise is for teams on Wise Office, so it opens the
+ * Get OnWise dialog (asks about Wise Office first). Without JS it goes to /start.
+ */
+interface Props {
+  label?: string;
+  plan?: string;
+  variant?: 'primary' | 'secondary' | 'accent' | 'light';
+  size?: 'md' | 'sm';
+  event?: string;
+  class?: string;
+}
+const { label = 'Get OnWise', plan = 'OnWise', variant = 'primary', size = 'md', event, class: cls = '' } = Astro.props;
+---
+<a
+  href="/start"
+  class={`btn btn-${variant} ${size === 'sm' ? 'btn-sm' : ''} ${cls}`}
+  data-get-onwise
+  data-plan={plan}
+  data-event={event}
+>{label}</a>

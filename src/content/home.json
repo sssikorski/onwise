@@ -1,0 +1,200 @@
+{
+  "seo": {
+    "title": "OnWise: the encrypted messenger with an AI office inside",
+    "description": "One encrypted messenger for your team, your AI departments and the companies you do business with. Agents prepare the work. You make the call. Comes with Wise Office."
+  },
+  "hero": {
+    "eyebrow": "The encrypted messenger with an AI office inside",
+    "headline": "Your business, in one chat.",
+    "sub": "Agents do the work. You make the call.",
+    "line": "Your team, your AI departments and the companies you do business with, in one encrypted messenger. Agents prepare the work while you are away. You come back to decisions, not to threads.",
+    "primary": "Get OnWise",
+    "secondary": "See how it works",
+    "cards": [
+      {
+        "who": "Sales agent",
+        "what": "Nusa Studio quote ready",
+        "action": "Approve"
+      },
+      {
+        "who": "Finance agent",
+        "what": "48 payments matched",
+        "action": "Done"
+      },
+      {
+        "who": "Promise",
+        "what": "Rina: numbers by Monday",
+        "action": "Nudge"
+      }
+    ],
+    "note": "For teams on Wise Office. Encrypted by default."
+  },
+  "statement": "Your company already runs on messages. Deals, promises and approvals get lost in threads. OnWise turns the conversation into work that moves, and keeps it encrypted.",
+  "story": {
+    "eyebrow": "How it works",
+    "title": "Your OnWise morning.",
+    "steps": [
+      {
+        "time": "07:02",
+        "screen": "decisions",
+        "title": "Wake up to what matters.",
+        "text": "Overnight, agents summarized your meetings, found promises and drafted replies. It waits in Decisions, money and risk first."
+      },
+      {
+        "time": "07:15",
+        "screen": "gpt",
+        "title": "Ask like you would ask a colleague.",
+        "text": "“Where are we with Client X?” OnWise reads your chats, notes and drafts, and answers in two lines with its sources."
+      },
+      {
+        "time": "08:10",
+        "screen": "office",
+        "title": "Your AI office, switched on.",
+        "text": "Finance, Operations, Sales and Marketing, each with a lead and agents. Switch on what your company needs and talk to them like a team."
+      },
+      {
+        "time": "10:20",
+        "screen": "deal",
+        "title": "Close the deal where you talk.",
+        "text": "A deal room opens inside the chat with the other company. Your agent negotiates inside your limits, then brings you the result to sign."
+      },
+      {
+        "time": "11:40",
+        "screen": "promises",
+        "title": "Promises that keep themselves.",
+        "text": "A message with a date becomes a promise. See what you owe and what you are owed, and send a nudge with a tap."
+      },
+      {
+        "time": "14:00",
+        "screen": "discover",
+        "title": "Get found by the right companies.",
+        "text": "Discover shows the companies worth your attention today, sorted by reputation and fit. Your agent can reply for you."
+      }
+    ],
+    "lead": "Founders, leaders and their teams start the day the same way: with decisions ready, not threads to read."
+  },
+  "bento": {
+    "eyebrow": "Built for deals",
+    "title": "Not just talk. Deals that close.",
+    "lead": "From the first offer to the signature, the deal lives in the chat where you already talk. Less chasing, faster answers, a record both sides trust.",
+    "tiles": [
+      {
+        "id": "start",
+        "title": "Start a deal in one message.",
+        "text": "Write it, say it or attach a quote. OnWise picks out price, dates, deposit and milestones, and asks only for what is missing."
+      },
+      {
+        "id": "terms",
+        "title": "Terms both sides can see.",
+        "text": "Agreed and open terms sit on one deal card. Accept, counter or decline a change request in a tap."
+      },
+      {
+        "id": "limits",
+        "title": "Your agent, inside your limits.",
+        "text": "Set a top discount or delivery days. Inside the limits your agent settles. Outside them, it asks you."
+      },
+      {
+        "id": "compare",
+        "title": "Compare with their office.",
+        "text": "Your terms and theirs, side by side in the chat, so the gap is clear before you reply."
+      },
+      {
+        "id": "types",
+        "title": "Deal types for how you trade.",
+        "text": "Supply, projects, services, software, investment, loans, licences, commodity trades with Incoterms, co-broker splits and more."
+      },
+      {
+        "id": "promise",
+        "title": "A date becomes a promise.",
+        "text": "“Numbers by Monday” turns into a promise with a due date. Nudge with a tap."
+      },
+      {
+        "id": "matches",
+        "title": "Offers, not posts.",
+        "text": "Post what you offer and what you need. Agents look for matches and sort them by reputation and fit."
+      },
+      {
+        "id": "verified",
+        "title": "Reputation you can check.",
+        "text": "Deals closed on OnWise count as Verified. Partners give Respect from minus 10 to plus 10."
+      }
+    ]
+  },
+  "control": {
+    "eyebrow": "Encrypted. In your control.",
+    "title": "Agents prepare. You decide.",
+    "text": "OnWise is built so the important calls stay with people. Agents say what they will do, then wait for your yes.",
+    "items": [
+      {
+        "title": "Encrypted and private by default",
+        "text": "Files and Company Brain items are encrypted. Agents read only what you allow, within their role."
+      },
+      {
+        "title": "No signing or paying alone",
+        "text": "Agents do not sign, pay or share confidential files without your approval. Big moves ask for Face ID."
+      },
+      {
+        "title": "Limits you set",
+        "text": "The limits you set for a deal are the most an agent can agree to. Outside them, you decide."
+      },
+      {
+        "title": "Notes only you see",
+        "text": "Your agent's notes in a deal chat carry a lock. The other side does not see them."
+      },
+      {
+        "title": "Both offices agree",
+        "text": "A department joins a partner chat only after both companies allow it."
+      },
+      {
+        "title": "You choose where agents think",
+        "text": "Your node, an approved provider or a mix. Block personal data from model calls and read the log."
+      }
+    ],
+    "link": {
+      "label": "How security works",
+      "href": "/security"
+    },
+    "limitsTitle": "What OnWise does not do",
+    "limits": [
+      "Confirm deals with companies outside OnWise",
+      "Move money on its own",
+      "Send meeting notes without your review"
+    ]
+  },
+  "pricingTeaser": {
+    "eyebrow": "Pricing",
+    "title": "Start free. Go Pro when your team is ready.",
+    "link": {
+      "label": "See full pricing",
+      "href": "/pricing"
+    }
+  },
+  "finalCta": {
+    "title": "Bring your team into one encrypted chat.",
+    "lead": "Your team, your AI office and the companies you deal with, in one place. Start with one tap and we take it from there.",
+    "label": "Get OnWise",
+    "note": "On Wise Office? Sign in with your work email. Not yet? We show you how to get it."
+  },
+  "who": {
+    "eyebrow": "Who is in the chat",
+    "title": "Other messengers stop at your team. OnWise does not.",
+    "lead": "Work chat tools connect the people inside your company. Deals happen with the people outside it. OnWise puts both sides, and the agents that do the groundwork, in one encrypted place.",
+    "cols": [
+      {
+        "id": "team",
+        "title": "Your team",
+        "text": "Chats, calls and meetings in one place. Messages that need you come first, a date in a message becomes a promise, and calls end with notes in the chat."
+      },
+      {
+        "id": "office",
+        "title": "Your AI office",
+        "text": "A CEO agent that is always on, plus departments for finance, operations, sales and marketing, each with a lead. Switch on what you need. Tell Company Brain about your business once."
+      },
+      {
+        "id": "partners",
+        "title": "The companies you deal with",
+        "text": "Find partners by their offers in Discover, or let Radar find them for you. Open a deal room inside the chat and agree terms both sides can see. Closed deals build your reputation."
+      }
+    ]
+  }
+}
