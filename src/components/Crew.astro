@@ -1,0 +1,35 @@
+---
+/**
+ * A department's agent. Same black head as our main agent; the eyes turn into the sign of its job and back.
+ * `sign` keeps the sign on (small avatars). In the department row the picked agent keeps it too.
+ */
+export type Dept = 'finance' | 'sales' | 'marketing' | 'people' | 'legal' | 'operations' | 'client' | 'it' | 'content';
+interface Props { dept: Dept; size?: string; order?: number; sign?: boolean; class?: string }
+const { dept, size = '96px', order = 0, sign = false, class: cls = '' } = Astro.props;
+const BODY = 'M100 19C155 19 176 40 176 95S155 171 100 171 24 150 24 95 45 19 100 19Z';
+const GEAR = 'M' + Array.from({ length: 160 }, (_, i) => { const a = (i / 160) * Math.PI * 2; const r = 35 + 6.5 * Math.tanh(3 * Math.cos(8 * a)); return `${(100 + r * Math.sin(a)).toFixed(1)} ${(96 - r * Math.cos(a)).toFixed(1)}`; }).join('L') + 'Z';
+---
+<span class:list={['agent crew', `crew-${dept}`, sign && 'is-sign', cls]} data-agent style={`--as:${size};--ad:-${order * 0.6}s;--o:${order}`} aria-hidden="true">
+  <svg viewBox="10 4 180 186" focusable="false">
+    <ellipse class="ag-shadow" cx="100" cy="179" rx="70" ry="10" fill="url(#ag-shadow)" />
+    <g class="ag-bob"><g class="ag-pop">
+      <path class="ag-body" d={BODY} />
+      <path class="ag-rim" d={BODY} />
+      <g class="crew-eyes"><g class="ag-look"><g class="is-on"><g class="ag-blink">
+        <circle cx="81.5" cy="112" r="26" fill="#fff" /><circle cx="118.5" cy="112" r="26" fill="#fff" />
+        <g class="ag-pupils"><circle cx="83.5" cy="114" r="12.5" fill="#000" /><circle cx="121" cy="114" r="12.5" fill="#000" /></g>
+      </g></g></g></g>
+      <g class="crew-sign"><g class="crew-m">
+        {dept === 'finance' && <><path class="ag-l" stroke-width="11.5" d="M122 79c-3-9-12-13-22-13-13 0-22 6-22 15.500 0 20 45 9 45 30 0 10-10 16-23 16-11 0-20-5-23-14" /><path class="ag-l" stroke-width="11.5" d="M100 54v12M100 128v12" /></>}
+        {dept === 'sales' && <path class="ag-l" stroke-width="12.500" d="M60 124 86 98l16 15 36-41M111 70h28v28" />}
+        {dept === 'marketing' && <><path d="M64 84h20l31-19q6-3 6 4v54q0 7-6 4l-31-19H64q-8 0-8-8v-8q0-8 8-8Z" fill="#fff" /><path class="ag-l" stroke-width="10" d="M75 114l5 19" /><path class="ag-l crew-wave" stroke-width="8.500" d="M134 84q8 12 0 24" /><path class="ag-l crew-wave" style="--w:1" stroke-width="8.500" d="M147 74q14 22 0 44" /></>}
+        {dept === 'people' && <><g class="crew-p2"><circle cx="126" cy="80" r="12" fill="#fff" /><path d="M118 126h27q5 0 5-6c0-14-9-22-24-22q-6 0-10 2 7 9 7 21 0 3-5 5Z" fill="#fff" /></g><g class="crew-p1"><circle cx="82" cy="74" r="16" fill="#fff" /><path d="M58 129q-7 0-7-7c0-17 13-27 31-27s31 10 31 27q0 7-7 7Z" fill="#fff" /></g></>}
+        {dept === 'legal' && <><path class="ag-l" stroke-width="9.500" d="M100 60v72M80 134h40" /><g class="crew-beam"><path class="ag-l" stroke-width="9.500" d="M64 74h72" /><path d="M64 76 46 108a18 13 0 0 0 36 0ZM136 76l-18 32a18 13 0 0 0 36 0Z" fill="#fff" stroke="#fff" stroke-width="3" stroke-linejoin="round" /></g></>}
+        {dept === 'operations' && <><path class="crew-gear" d={GEAR} fill="#fff" /><circle cx="100" cy="96" r="13.500" fill="#000" /></>}
+        {dept === 'client' && <><path d="M78 60h44c17 0 28 11 28 27v7c0 16-11 27-28 27h-18l-20 16c-4 3-8 1-8-4v-12c-16-1-26-12-26-27v-7c0-16 11-27 28-27Z" fill="#fff" />{[78, 100, 122].map((x, i) => <circle class="crew-dot" style={`--w:${i}`} cx={x} cy="91" r="6.500" fill="#000" />)}</>}
+        {dept === 'it' && <><path class="ag-l crew-shackle" stroke-width="11.5" d="M79 92V76a21 21 0 0 1 42 0v16" /><rect x="64" y="86" width="72" height="54" rx="13" fill="#fff" /><circle cx="100" cy="108" r="8" fill="#000" /><path d="M100 110v12" stroke="#000" stroke-width="6.500" stroke-linecap="round" /></>}
+        {dept === 'content' && <><path class="crew-pen" d="M113 62a9 9 0 0 1 13 0l11 11a9 9 0 0 1 0 13l-45 45-26 6q-5 1-4-4l6-26Z" fill="#fff" /><path class="ag-l crew-ink" pathLength="1" stroke-width="9" d="M108 136h32" /></>}
+      </g></g>
+    </g></g>
+  </svg>
+</span>
