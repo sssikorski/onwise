@@ -8,6 +8,8 @@ import Base from '../layouts/Base.astro';
 import AppPhone from '../components/AppPhone.astro';
 import AppIcon from '../components/AppIcon.astro';
 import CurrencyToggle from '../components/CurrencyToggle.astro';
+import OfficePlans from '../components/OfficePlans.astro';
+import OfficeAnchor from '../components/OfficeAnchor.astro';
 import c from '../content/office.json';
 import pricing from '../content/pricing.json';
 import { site } from '../lib/site';
@@ -22,8 +24,8 @@ const first = c.apps.groups[0].items[0];
     <div class="container-site relative text-center">
       <img src="/brand/wise-office.webp" alt="Wise Office" width="96" height="96" class="rise wo-logo mx-auto h-24 w-24" style="--i:0" />
       <p class="rise eyebrow mt-6" style="--i:0.5">{c.hero.eyebrow}</p>
-      <h1 id="wo-h" class="rise h-hero mx-auto mt-4 max-w-4xl" style="--i:1">{c.hero.title}</h1>
-      <p class="rise mx-auto mt-5 max-w-2xl text-[clamp(1.15rem,2vw,1.4rem)] font-semibold tracking-[-0.02em]" style="--i:1.5">{c.hero.sub}</p>
+      <h1 id="wo-h" class="rise h-hero mx-auto mt-4 max-w-4xl [text-wrap:balance]" style="--i:1">{c.hero.title}</h1>
+      <p class="rise mx-auto mt-5 max-w-2xl text-balance text-[clamp(1.15rem,2vw,1.4rem)] font-semibold tracking-[-0.02em]" style="--i:1.5">{c.hero.sub}</p>
       <p class="rise lead mx-auto mt-4 max-w-2xl" style="--i:2">{c.hero.lead}</p>
       <div class="rise mt-9 flex flex-col justify-center gap-3 sm:flex-row" style="--i:2.5">
         <a href="#order" class="btn btn-primary btn-shine">{c.hero.primary}</a>
@@ -49,37 +51,31 @@ const first = c.apps.groups[0].items[0];
           <h2 id="plans-h" class="h-section mt-3">{c.plans.title}</h2>
           <p class="lead mt-4">{c.plans.lead}</p>
         </div>
-        <CurrencyToggle />
+        <div class="shrink-0"><CurrencyToggle /></div>
       </div>
-      <div class="mt-10 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {c.plans.items.map((p, i) => (
-          <article class={`card reveal flex flex-col p-6 ${p.featured ? 'ring-2 ring-accent' : ''}`} style={`--d:${i * 70}ms`}>
-            <div class="flex items-center justify-between gap-2">
-              <h3 class="text-[22px]">{p.name}</h3>
-              {p.featured && <span class="chip chip-accent">Popular</span>}
-            </div>
-            <p class="mt-1 min-h-[44px] text-[14px] text-ink-2">{p.who}</p>
-            <p class="mt-4 flex flex-wrap items-baseline gap-x-1.5">
-              <span class="text-[32px] font-semibold tracking-[-0.04em]" data-price data-usd={p.price.USD} data-sgd={p.price.SGD}>{p.price[def]}</span>
-              <span class="text-[14px] text-ink-2">{p.period}</span>
-            </p>
-            <p class="text-[13px] text-ink-2">{p.billing}</p>
-            <ul class="mt-5 space-y-2 text-[14px]">
-              {p.facts.map((f) => (
-                <li class="flex gap-2.5">
-                  <svg class="mt-[3px] shrink-0" width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="8" fill="#E6ECFE"/><path d="M4.8 8.2l2.1 2.1 4.3-4.5" stroke="#2C55F0" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                  <span>{f}</span>
-                </li>
-              ))}
+      <div class="mt-10"><OfficePlans /></div>
+      <p class="mt-5 text-[13px] text-ink-2">{c.plans.footnote}</p>
+      <div class="mt-12 md:mt-16"><OfficeAnchor /></div>
+    </div>
+  </section>
+
+  <!-- Who gets in -->
+  <section class="section pt-4 md:pt-8" aria-labelledby="fit-h">
+    <div class="container-site">
+      <div class="max-w-2xl reveal">
+        <p class="eyebrow">{c.fit.eyebrow}</p>
+        <h2 id="fit-h" class="h-section mt-3">{c.fit.title.split(/(?<=\.) /).map((l) => <span class="block">{l} </span>)}</h2>
+      </div>
+      <div class="fit mt-8 md:mt-12">
+        {[c.fit.yes, c.fit.no].map((g, k) => (
+          <div class={`reveal rounded-[28px] p-6 md:p-8 ${k === 0 ? 'bg-white shadow-soft' : 'bg-[rgb(10_11_15/0.035)] text-ink-2'}`} style={`--d:${k * 90}ms`}>
+            <h3 class="text-[26px] tracking-[-0.035em]">{g.t}</h3>
+            <ul class={`mt-5 grid gap-3.5 text-[17px] ${k === 0 ? 'is-in-club font-semibold' : ''}`}>
+              {g.items.map((t) => <li class="flex items-center gap-3"><span class="gate-mark" aria-hidden="true"><svg viewBox="0 0 20 20"><path d={k === 0 ? 'M5 10.5l3.3 3.2L15 7' : 'M6 6l8 8M14 6l-8 8'} /></svg></span><span class="text-balance">{t}</span></li>)}
             </ul>
-            <p class="mt-4 text-[14px] text-ink-2">{p.note}</p>
-            <div class="mt-auto pt-6">
-              <a href="#order" class={`btn ${p.featured ? 'btn-primary' : 'btn-secondary'} w-full`} data-order-plan={p.id}>Get {p.name}</a>
-            </div>
-          </article>
+          </div>
         ))}
       </div>
-      <p class="mt-5 text-[13px] text-ink-2">{c.plans.footnote}</p>
     </div>
   </section>
 
@@ -128,7 +124,7 @@ const first = c.apps.groups[0].items[0];
                   <li class="app-hl"><p class="font-semibold">{h.t}</p><p class="mt-0.5 text-[14px] text-ink-2">{h.d}</p></li>
                 ))}
               </ul>
-              <p class="mt-6 text-[13px] text-ink-2">{g.id === 'office' ? (a.badge ? 'Included in the Enterprise and Sovereign plans.' : 'Included in each Wise Office plan.') : (a.badge ? 'Comes with OnWise Pro, US$9.99 a month billed by Apple.' : 'Included free in OnWise with each Wise Office plan.')}</p>
+              <p class="mt-6 text-[13px] text-ink-2">{g.id === 'office' ? (a.badge ? 'Included in the Enterprise plan.' : 'Included in each Wise Office plan.') : (a.badge ? 'Comes with OnWise Pro, US$9.99 a month billed by Apple.' : 'Included free in OnWise with each Wise Office plan.')}</p>
             </article>
           )))}
         </div>
@@ -173,7 +169,8 @@ const first = c.apps.groups[0].items[0];
                 <label class="order-plan">
                   <input type="radio" name="plan" value={p.name} data-plan-id={p.id} checked={i === 0} required />
                   <span class="font-semibold">{p.name}</span>
-                  <span class="text-[13px] text-ink-2"><span data-price data-usd={p.price.USD} data-sgd={p.price.SGD}>{p.price[def]}</span> {p.period}</span>
+                  <span class="text-[13px] text-ink-2">{p.from && 'from '}<span data-price data-usd={p.price.USD} data-sgd={p.price.SGD}>{p.price[def]}</span> {p.unit}</span>
+                  <span class="text-[13px] text-ink-2">{p.who}</span>
                 </label>
               ))}
             </div>
@@ -212,8 +209,8 @@ const first = c.apps.groups[0].items[0];
 <style>
   .wo-logo { filter: drop-shadow(0 18px 30px rgb(10 11 15 / .25)); animation: float 6s ease-in-out infinite; }
   .hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
-  .order-plans { display: grid; gap: 8px; grid-template-columns: repeat(2, 1fr); margin-top: 6px; }
-  @media (min-width: 640px) { .order-plans { grid-template-columns: repeat(4, 1fr); } }
+  .order-plans { display: grid; gap: 8px; margin-top: 6px; }
+  @media (min-width: 640px) { .order-plans { grid-template-columns: repeat(3, 1fr); } }
   .order-plan { position: relative; display: grid; gap: 2px; padding: 12px 14px; border-radius: 16px; background: #F4F5F7; cursor: pointer; box-shadow: inset 0 0 0 1.5px transparent; transition: box-shadow .2s, background-color .2s; }
   .order-plan input { position: absolute; opacity: 0; pointer-events: none; }
   .order-plan:has(input:checked) { background: #fff; box-shadow: inset 0 0 0 2px var(--color-accent); }
