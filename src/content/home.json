@@ -29,6 +29,40 @@
     ],
     "note": "Comes with Wise Office. Encrypted by default."
   },
+  "demo": {
+    "eyebrow": "See OnWise at work",
+    "title": "From hello to signed.",
+    "strong": "One working day in OnWise.",
+    "lead": "Your agents prepare the work, you say yes, and you go home on time.",
+    "watch": "Play with sound",
+    "length": "1:45",
+    "chapters": [
+      [
+        0,
+        "One deal, five apps"
+      ],
+      [
+        20.3,
+        "Your morning"
+      ],
+      [
+        39.4,
+        "Find a client"
+      ],
+      [
+        53,
+        "Keep a promise"
+      ],
+      [
+        59.2,
+        "Agree and sign"
+      ],
+      [
+        76.1,
+        "Stay in control"
+      ]
+    ]
+  },
   "story": {
     "eyebrow": "How it works",
     "title": "Your OnWise morning.",
